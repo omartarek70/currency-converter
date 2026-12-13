@@ -157,15 +157,19 @@
   background: white;
 }
 
-.in i {
-  font-size: 25px;
+/* The Font Awesome glyph rendered as an empty box on iOS, so the swap mark is
+   an inline SVG that draws with the text colour and needs no icon font. */
+.in .exchange-icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex: 0 0 auto;
   color: white;
-  cursor: pointer;
-  transition: transform 0.3s ease, color 0.3s ease;
   margin-top: 50px;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
-.in i:hover {
+.in .exchange-icon:hover {
   transform: scale(1.2);
   color: black;
 }
@@ -215,9 +219,21 @@
         gap: 16px;
     }
 
-    .in i {
+    .in .exchange-icon {
         margin-top: 0;
-        font-size: 22px;
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Long "CODE — Name" entries must not push the card wider than the screen. */
+    .text {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    .text select {
+        width: 100%;
+        text-overflow: ellipsis;
     }
 
     .btn {
