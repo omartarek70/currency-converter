@@ -30,6 +30,16 @@ function currencyLabel(code) {
   return code + " — " + name;
 }
 
+// The closed control is narrow on a phone, so it shows only the code; the open
+// list still shows every code with its full currency name.
+function syncSelectedLabels() {
+  [from, to].forEach(function (select) {
+    Array.prototype.forEach.call(select.options, function (option) {
+      option.textContent = option.selected ? option.value : currencyLabel(option.value);
+    });
+  });
+}
+
 // Build each list once, from the codes the rate source actually publishes.
 function fillSelect(select, codes, preferred) {
   let fragment = document.createDocumentFragment();
@@ -42,6 +52,10 @@ function fillSelect(select, codes, preferred) {
   select.textContent = "";
   select.appendChild(fragment);
   select.value = codes.indexOf(preferred) !== -1 ? preferred : codes[0];
+}
+
+function refreshLabels() {
+  syncSelectedLabels();
 }
 
 async function loadCurrencies() {
@@ -59,6 +73,7 @@ async function loadCurrencies() {
 
     fillSelect(from, codes, from.value || DEFAULT_FROM);
     fillSelect(to, codes, to.value || DEFAULT_TO);
+    syncSelectedLabels();
   } catch (error) {
     console.error(error);
     result.innerHTML = "Could not load the full currency list. Check your connection and reload.";
@@ -106,6 +121,9 @@ async function convert() {
     result.innerHTML = "Could not get the rate right now. Try again.";
   }
 }
+
+from.addEventListener("change", refreshLabels);
+to.addEventListener("change", refreshLabels);
 
 btn.addEventListener("click", convert);
 
