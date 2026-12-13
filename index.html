@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter — Omar Tarek</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <section class="money">
+        <div class="pound">
+            <label for="num"> number</label>
+            <input type="number" placeholder="Enter frist number" class="num form-control w-100 mt-5" id="num"><br><br>
+            <div class="alltext">
+                <div class="in">                   
+                    <div class="alltext">
+                        <div class="text">
+                            <label>from :</label>
+                            <select id="from" >
+                                <option value="USD" class="form-control">USD</option>
+                                <option value="EGP" class="form-control">EGP</option>
+                                <option value="EUR" class="form-control">EUR</option>
+                            </select>
+                        </div>
+                         <i class="fa-solid fa-right-left exchange-icon"></i>
+                        <div class="text">
+                            <label>to :</label>
+                            <select id="to">
+                                <option value="EGP" class="form-control">EGP</option>
+                                <option value="USD" class="form-control">USD</option>
+                                <option value="EUR" class="form-control">EUR</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reslut" id="res">
+            </div>
+            <div class="btn">
+                <button class="btn btn-outline-primary">ok</button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
