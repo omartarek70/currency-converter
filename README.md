@@ -2,7 +2,7 @@
 
 Type an amount, pick the two currencies, and the page shows the converted value at today's rate. One static page, no build step, no backend, no API key.
 
-**Live:** https://currency-converter-tau-silk-71.vercel.app/
+**Live:** https://omartarek70.github.io/currency-converter/
 
 ## What is in here
 
