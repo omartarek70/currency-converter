@@ -23,21 +23,35 @@
                 <div class="in">                   
                     <div class="alltext">
                         <div class="text">
-                            <label>from :</label>
-                            <select id="from" aria-label="Convert from">
-                                <option value="USD">USD</option>
-                                <option value="EGP">EGP</option>
-                                <option value="EUR">EUR</option>
-                            </select>
+                            <label id="from-label">from :</label>
+                            <div class="pick" data-pick="from">
+                                <button type="button" class="pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="from-label">
+                                    <span class="pick__code">USD</span>
+                                    <span class="pick__caret" aria-hidden="true"></span>
+                                </button>
+                                <div class="pick__panel" hidden>
+                                    <input type="search" class="pick__search" placeholder="Search currency" aria-label="Search currency" autocomplete="off" spellcheck="false">
+                                    <ul class="pick__list" role="listbox" aria-labelledby="from-label"></ul>
+                                    <p class="pick__empty" hidden>No currency matches that.</p>
+                                </div>
+                                <input type="hidden" id="from" value="USD">
+                            </div>
                         </div>
-                         <svg class="exchange-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="swap currencies" focusable="false"><path d="M4 8h13"/><path d="M13 4l4 4-4 4"/><path d="M20 16H7"/><path d="M11 12l-4 4 4 4"/></svg>
+                         <svg id="swap" class="exchange-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="swap currencies" role="button" tabindex="0" focusable="false"><path d="M4 8h13"/><path d="M13 4l4 4-4 4"/><path d="M20 16H7"/><path d="M11 12l-4 4 4 4"/></svg>
                         <div class="text">
-                            <label>to :</label>
-                            <select id="to" aria-label="Convert to">
-                                <option value="EGP">EGP</option>
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                            </select>
+                            <label id="to-label">to :</label>
+                            <div class="pick" data-pick="to">
+                                <button type="button" class="pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="to-label">
+                                    <span class="pick__code">EGP</span>
+                                    <span class="pick__caret" aria-hidden="true"></span>
+                                </button>
+                                <div class="pick__panel" hidden>
+                                    <input type="search" class="pick__search" placeholder="Search currency" aria-label="Search currency" autocomplete="off" spellcheck="false">
+                                    <ul class="pick__list" role="listbox" aria-labelledby="to-label"></ul>
+                                    <p class="pick__empty" hidden>No currency matches that.</p>
+                                </div>
+                                <input type="hidden" id="to" value="EGP">
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -138,23 +138,117 @@
   font-weight: bold;
   color: white;
   margin-bottom: 10px;
+  white-space: nowrap;
 }
 
-.text select {
+/* Searchable currency picker: same white box as the old select, plus a
+   search field and a list, so 166 currencies are reachable without scrolling. */
+.pick {
+  position: relative;
   width: 180px;
+}
+
+.pick__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 10px;
   border-radius: 6px;
   font-size: 16px;
-  color: black;
+  font-weight: bold;
+  color: #0b1b33;
+  background: #ffffff;
   text-align: center;
-  transition: 0.3s ease;
   border: 2px solid white;
+  cursor: pointer;
 }
 
-.text select:focus {
+.pick__btn:focus {
   outline: none;
   border-color: #fff;
   background: white;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
+}
+
+.pick__caret {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #64748b;
+}
+
+.pick__panel {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  max-width: 86vw;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  padding: 8px;
+  text-align: left;
+}
+
+.pick__search {
+  width: 100%;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 15px;
+  color: #0b1b33;
+  background: #f8fafc;
+}
+
+.pick__search:focus {
+  outline: none;
+  border-color: #2f6fd0;
+  background: #ffffff;
+}
+
+.pick__list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 44vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pick__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pick__item:hover,
+.pick__item[aria-selected="true"] {
+  background: #eef3fb;
+}
+
+.pick__item-code {
+  font-weight: bold;
+  font-size: 15px;
+  color: #0b1b33;
+}
+
+.pick__item-name {
+  font-size: 13px;
+  color: #475569;
+}
+
+.pick__empty {
+  margin: 8px 6px 4px;
+  font-size: 13px;
+  color: #475569;
 }
 
 /* The Font Awesome glyph rendered as an empty box on iOS, so the swap mark is
@@ -208,11 +302,13 @@
         flex-wrap: wrap;
     }
 
-    .text select {
-        width: 140px;
-        max-width: 100%;
-        font-size: 16px;
+    .pick {
+        width: 100%;
+    }
+
+    .pick__btn {
         padding: 12px 10px;
+        font-size: 16px;
     }
 
     .in {
@@ -231,9 +327,13 @@
         flex: 1 1 0;
     }
 
-    .text select {
-        width: 100%;
-        text-overflow: ellipsis;
+    .pick__panel {
+        width: 232px;
+        max-width: 82vw;
+    }
+
+    .pick__list {
+        max-height: 38vh;
     }
 
     .btn {
